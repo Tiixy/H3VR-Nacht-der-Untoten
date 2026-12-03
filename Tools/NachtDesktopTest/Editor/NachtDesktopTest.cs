@@ -32,7 +32,7 @@ namespace Ticksy.NachtTesting.Editor
             }
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             Scene source = SceneManager.GetActiveScene();
-            if (string.IsNullOrEmpty(source.path))
+            if (string.IsNullOrEmpty(source.path) || source.isDirty)
             {
                 EditorUtility.DisplayDialog("Desktop test", "Save your Nacht map scene first, then start the test again.", "OK");
                 return;
